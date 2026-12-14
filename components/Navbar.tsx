@@ -27,10 +27,12 @@ export default function Navbar({ companyName, userRole }: NavbarProps) {
       await fetch('/auth/signout', {
         method: 'POST',
       })
-      router.push('/login')
-      router.refresh()
+    } catch (error) {
+      console.error('Sign-out failed:', error)
     } finally {
       setSigningOut(false)
+      router.refresh()
+      window.location.assign('/')
     }
   }
 
